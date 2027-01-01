@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff7a45" />
+    <meta
+      name="description"
+      content="ParkPilot is a playful 3D theme park builder. Place rides, coasters, stalls and scenery, keep guests happy and grow a five-star park."
+    />
+    <title>ParkPilot — Build your dream theme park</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <div id="app" data-mode="inspect">
+      <div class="sky-glow sky-glow-a"></div>
+      <div class="sky-glow sky-glow-b"></div>
+      <div id="scene" aria-label="ParkPilot 3D park view">
+        <div class="scene-loader" id="sceneLoader">
+          <div class="loader-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><path d="M12 45h40" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".35"/><path d="M16 45V32c0-11 8-19 18-19s14 8 14 16-5 12-10 12-8-4-6-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M16 24v21M46 38v7" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="18" r="6" fill="#ffd447"/></svg>
+          </div>
+          <strong>Opening the gates…</strong>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div class="glass brand-card">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M12 45h40" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+              <path d="M16 45V32c0-11 8-19 18-19s14 8 14 16-5 12-10 12-8-4-6-9" fill="none" stroke="#fffaf0" stroke-width="5" stroke-linecap="round"/>
+              <path d="M16 24v21M46 38v7" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="47" cy="18" r="6" fill="#ffd447"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <span class="eyebrow">Now building</span>
+            <div class="park-title-row">
+              <h1 class="park-name">Maple Meadows</h1>
+            </div>
+            <div class="rating-row">
+              <div id="stars" class="stars" aria-label="Park rating"></div>
+              <span id="ratingText" class="rating-text">0.5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass hud-card">
+          <div class="stat stat-cash" id="cashStat" title="Park cash">
+            <div class="stat-icon icon-cash" id="cashIcon"></div>
+            <div class="stat-copy">
+              <span class="stat-label">Cash</span>
+              <strong id="cashValue">$2,500</strong>
+            </div>
+          </div>
+          <div class="stat" title="Guests in your park">
+            <div class="stat-icon icon-guests" id="guestIcon"></div>
+            <div class="stat-copy">
+              <span class="stat-label">Guests</span>
+              <strong id="guestValue">0</strong>
+            </div>
+          </div>
+          <div class="stat stat-happy" title="Average guest happiness">
+            <div class="stat-icon icon-happy" id="happyIcon"></div>
+            <div class="stat-copy">
+              <span class="stat-label">Happiness</span>
+              <strong id="happyValue">—</strong>
+            </div>
+          </div>
+          <div class="stat stat-clock" title="Park time">
+            <div class="stat-icon icon-clock" id="clockIcon"></div>
+            <div class="stat-copy">
+              <span class="stat-label" id="dayLabel">Day 1</span>
+              <strong id="clockValue">9:00 AM</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass action-card">
+          <div class="speed-group" role="group" aria-label="Game speed">
+            <button class="speed-btn icon-only" data-speed="0" aria-label="Pause" title="Pause (Space)"></button>
+            <button class="speed-btn icon-only is-active" data-speed="1" aria-label="Normal speed" title="Normal speed">1×</button>
+            <button class="speed-btn label-only" data-speed="2" title="Fast">2×</button>
+            <button class="speed-btn label-only" data-speed="3" title="Fastest">3×</button>
+          </div>
+          <button id="soundBtn" class="round-btn" aria-label="Toggle sound" title="Sound on"></button>
+          <div class="menu-wrap">
+            <button id="menuBtn" class="round-btn" aria-label="Open menu" aria-expanded="false"></button>
+            <div id="menuDropdown" class="dropdown hidden" role="menu">
+              <button data-action="save" role="menuitem"><span class="menu-ico" data-icon="save"></span>Save park</button>
+              <button data-action="help" role="menuitem"><span class="menu-ico" data-icon="help"></span>How to play</button>
+              <button data-action="resetView" role="menuitem"><span class="menu-ico" data-icon="compass"></span>Reset view</button>
+              <div class="dropdown-sep"></div>
+              <button data-action="new" class="danger" role="menuitem"><span class="menu-ico" data-icon="refresh"></span>New park</button>
+              <div class="dropdown-note">Autosaves in this browser</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <aside id="buildPanel" class="glass build-panel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">Build menu</span>
+            <h2>Make it amazing</h2>
+          </div>
+          <button id="collapseBuild" class="mini-btn" title="Hide build menu" aria-label="Hide build menu">
+            <svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Build categories"></div>
+        <div id="itemList" class="item-list" role="tabpanel"></div>
+        <div class="panel-foot">
+          <button id="bulldozeBtn" class="bulldoze-btn">
+            <span class="bulldoze-ico" id="bulldozeIcon"></span>
+            <span class="bulldoze-copy"><strong>Bulldoze</strong><small>Remove things · 50% refund</small></span>
+            <kbd>B</kbd>
+          </button>
+        </div>
+      </aside>
+
+      <button id="buildFab" class="glass build-fab hidden" aria-label="Open build menu">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Build</span>
+      </button>
+
+      <div class="right-rail">
+        <section id="goalsCard" class="glass goals-card">
+          <div class="goals-head">
+            <div>
+              <span class="eyebrow">Opening day</span>
+              <h2>Park goals</h2>
+            </div>
+            <div class="goals-badge" id="goalsBadge">0/5</div>
+          </div>
+          <div class="goals-bar"><div id="goalsBar"></div></div>
+          <ul id="goalsList" class="goals-list"></ul>
+          <div id="goalsDone" class="goals-done hidden">
+            <div class="goals-done-ico" id="goalsDoneIcon"></div>
+            <div>
+              <strong>Opening day complete!</strong>
+              <span>You have a real park now. Keep building to reach 5 stars.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="inspectorCard" class="glass inspector-card hidden" aria-live="polite"></section>
+      </div>
+
+      <div id="hintBar" class="glass hint-bar">
+        <div id="hintContent" class="hint-content"></div>
+      </div>
+
+      <button id="rotateBtn" class="glass canvas-btn hidden" title="Rotate item (R)" aria-label="Rotate item">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Rotate</span><kbd>R</kbd>
+      </button>
+
+      <div id="toastLayer" class="toast-layer" aria-live="polite"></div>
+    </div>
+    <div id="modalRoot"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

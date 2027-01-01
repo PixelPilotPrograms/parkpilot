@@ -1,0 +1,31 @@
+name: Import source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and extract source
+        run: |
+          set -euo pipefail
+          cat .import/chunk-* | tr -d '\n' | base64 -d > /tmp/src.tar.gz
+          echo "6373dab80a0b4a4be63a8750f59870607b57670cfa429559de9bee0e573e0030  /tmp/src.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/src.tar.gz -C .
+          rm -rf .import
+          rm -f .github/workflows/import-source.yml
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import full ParkPilot source"
+          git push
